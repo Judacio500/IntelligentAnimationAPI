@@ -57,6 +57,7 @@
 */
 
 typedef int (*Draw)(struct list *figures);  // El usuario debe definir sus draw para cada estado de su automata
+struct object;
 typedef int (*Check)(struct object *self, void *environment);
 typedef void (*Behavior)(struct object *self, int step, void *params, void *env);
 
@@ -173,7 +174,7 @@ typedef struct trigger
 {
     Check check;                // El automata no sabe que acciones se deben tomar en un prefabricado
                                 // pero se le puede decir de que estar pendiente
-    statusPair *targetStatus;   // Un trigger debe siempre permitirnos hacer un cambio de estado
+    STATUS *targetStatus;   // Un trigger debe siempre permitirnos hacer un cambio de estado
                                 // asi targetStatus sea NULL podriamos hacer un pop a la pila
 }TRIGGER;
 
@@ -217,7 +218,7 @@ typedef struct genericParams
 }GP;
 
 CRD *initCoord(float x, float y, float z);
-F *initFigure(LIST *pointOffSet, CRD *localPosition, CRD *localRotation, enum figures f);
+F *initFigure(LIST *pointOffSet, DESIGN *des, CRD *localPosition, CRD *localRotation, enum figures f);
 TRIGGER *initTrigger(Check check, STATUS *targetStatus);
 TRANSFORM *initPhysics(F *colision, CRD *pos, CRD *scale, CRD *rotation);
 OBJECT *initObject(char *objectName, char *layerName, TRANSFORM *initial, LIST *figures);
@@ -241,7 +242,7 @@ LIST *getOffSet(enum figures figType, float arg1, float arg2);
 F *generateColission(enum figures figType, float arg1, float arg2);
 GRAPH *generateBluePrint(char *sequenceName, QUEUE *objectSequence, int type);
 STATUS *generateStatus(Behavior func, struct graph *animationSequence, void *params);
-int pushFrame(QUEUE *sequence, OBJECT *frameObj);
+int pushFrame(QUEUE **sequence, OBJECT *frameObj);
 int pushFigure(LIST **figureList, F *fig);
 PANEL *generatePanelFromObjects(SCENE *camera, LIST *objects);
 OBJECT *instanceObject(OBJECT *tmplt);

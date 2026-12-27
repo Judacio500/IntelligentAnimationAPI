@@ -1,35 +1,27 @@
-## 🟦 ANI — Motor de Animación 2D (C)
+# ANI — Intelligent Animation API
 
-#### Proyecto unificado con Introduccion a la Inteligencia Artificial
-#### Por lo siguiente se garantiza que el proyecto actual constituye el +70% del proyecto:
+A 2D animation library written in C and rendered using OpenGL/GLUT. The engine organizes an animation into panels, layers, objects and geometric figures. Objects can have state machines, condition-based transitions, collision geometry and simple physics.
 
-ANI es un motor de animación 2D modular inspirado en `matplotlib.animation`, diseñado desde cero en C.  
-El sistema se organiza en **Paneles → Capas → Objetos → Figuras**, con una arquitectura totalmente extensible.
+The included demonstration simulates a character walking toward an obstacle, detecting it and jumping.
 
-### 🔹 Componentes principales
-- **Figuras primitivas:** triángulos, rectángulos, líneas, círculos, polígonos.  
-- **Transformaciones:** posición global, escala, rotación, área de efecto, hitbox.  
-- **Objetos:** múltiples figuras, estados, comportamientos, colisiones y parámetros.  
-- **Capas:** colecciones ordenadas de objetos con lógica compartida.  
-- **Paneles:** agrupan capas y la escena visible (cámara).  
-- **Animación:** control de reproducción (play/pause/step) y cola de paneles.
+## Build and run
 
-### 🔹 Automatización y estados
-- Máquina de estados integrada (`Idle`, `Static`, `Walk`, `Jump`, `Fall`).  
-- **Triggers** para transiciones basadas en condiciones.  
-- **Física básica:** gravedad, fricción, detección de suelo, actualización de transformaciones.
+Requires GCC or Clang, Make and FreeGLUT/OpenGL development libraries. On Debian or Ubuntu, install `freeglut3-dev`; on MSYS2 MinGW, install the corresponding FreeGLUT package.
 
-### 🔹 Enfoque
-- API genérica y extensible.  
-- Separación clara entre lógica, física, animación y estructura visual.  
-- Diseñada para crecer hacia animación más avanzada o integración con motores gráficos.
+```sh
+make
+./ani-demo
+```
 
-Este módulo ya permite definir objetos, aplicar física, gestionar estados, y construir paneles animados por pasos o reproducción continua.
+On MSYS2 MinGW, use `make GL_LIBS="-lfreeglut -lopengl32 -lglu32"`. Run the program from a desktop session with an OpenGL display.
 
-## Lo que falta
+Controls: Space toggles playback, Left/Right steps through frames while paused, and T toggles the debug view. Close the window to leave.
 
-### Animaciones inteligentes
-- El modulo actual esta casi listo para implementar triggers especificos a un cerebro solo falta implementar la funcion
+## API
 
-### Cambio de animacion
-- Se necesita implementar el pareado de Grafos de animacion con la pila de comportamientos
+- [ani.h](ani.h) defines the scene hierarchy, physics, status callbacks and shape types.
+- [ani.c](ani.c) implements frame generation, collision and state transitions, and the OpenGL renderer.
+- [main.c](main.c) builds and runs the walk/jump demonstration.
+- [libs/](libs/) contains the underlying graph, hash and list structures.
+
+This is an early educational animation engine. It demonstrates the design behind the later [YAHAIRA platform](https://github.com/Judacio500/YAHAIRA), rather than a general-purpose game engine with a stable API.

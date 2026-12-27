@@ -294,7 +294,7 @@ void *dequeueDataDouble(QUEUE *q)
 int copyList(LIST *src, LIST **dst, enum listType t) // No es deep copy para eso necesitariamos un callback de copia
 {
     if(!dst)
-        return NULL;
+        return -1;
 
     while(src)
     {

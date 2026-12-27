@@ -53,3 +53,6 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+/ani-demo
+/ani-demo.exe
